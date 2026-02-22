@@ -6,7 +6,7 @@ metadata:
 spec:
   generators:
   - git:
-      repoURL: REPLACE_ME_REPO_URL
+      repoURL: https://github.com/hkjs96/gitops-config.git
       revision: HEAD
       directories:
       - path: "apps/*"
@@ -16,7 +16,7 @@ spec:
     spec:
       project: proj-gitops-lab
       source:
-        repoURL: REPLACE_ME_REPO_URL
+        repoURL: https://github.com/hkjs96/gitops-config.git
         targetRevision: HEAD
         path: "{{path}}/overlays/dev"
         helm:
