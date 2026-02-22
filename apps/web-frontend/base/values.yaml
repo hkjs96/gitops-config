@@ -1,0 +1,22 @@
+namespace: web-frontend-dev
+
+replicaCount: 1
+
+image:
+  repository: httpd
+  tag: "2.4-alpine"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+ingress:
+  enabled: false
+  className: alb
+  scheme: internet-facing
+  targetType: ip
+  groupName: ""
+  healthcheckPath: "/"
+  hosts: []

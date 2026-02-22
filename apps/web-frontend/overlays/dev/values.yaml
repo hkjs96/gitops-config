@@ -1,0 +1,7 @@
+namespace: web-frontend-dev
+
+image:
+  tag: "2.4-alpine"
+
+ingress:
+  enabled: false

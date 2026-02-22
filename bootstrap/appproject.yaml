@@ -1,0 +1,12 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: proj-gitops-lab
+  namespace: argocd
+spec:
+  description: "GitOps Lab Project"
+  sourceRepos:
+  - '*'   # 테스트니까 전부 허용(운영에서는 repo 고정)
+  destinations:
+  - namespace: '*'
+    server: '*'

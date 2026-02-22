@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: appset-apps
+  namespace: argocd
+spec:
+  generators:
+  - git:
+      repoURL: REPLACE_ME_REPO_URL
+      revision: HEAD
+      directories:
+      - path: "apps/*"
+  template:
+    metadata:
+      name: "{{path.basename}}-dev"
+    spec:
+      project: proj-gitops-lab
+      source:
+        repoURL: REPLACE_ME_REPO_URL
+        targetRevision: HEAD
+        path: "{{path}}/overlays/dev"
+        helm:
+          valueFiles:
+          - ../../base/values.yaml
+          - values.yaml
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{path.basename}}-dev"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
